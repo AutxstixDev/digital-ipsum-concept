@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Digital Ipsum landing page: concept by Samriddhya Sengupta</title>
+<meta name="description" content="Concept landing page for Digital Ipsum: booking form above the fold, video loaded on click, one H1, clean metadata. Prototype by Samriddhya Sengupta.">
+<style>
+:root{
+  --bg:#F4F8F7;--surface:#FFFFFF;--tint:#E4EEEC;--ink:#14313A;--muted:#46606A;--line:#C9D9D6;
+  --btn:#14606A;--btn-ink:#FFFFFF;--focus:#B25E09;--note:#FFF4D6;--note-ink:#4A3600;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1C20;--surface:#16272C;--tint:#1B3036;--ink:#E6F0EE;--muted:#A9BDBD;--line:#2B4249;
+    --btn:#5FC4C0;--btn-ink:#08181B;--focus:#F2B15C;--note:#3A3115;--note-ink:#F6E7B8;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1C20;--surface:#16272C;--tint:#1B3036;--ink:#E6F0EE;--muted:#A9BDBD;--line:#2B4249;
+  --btn:#5FC4C0;--btn-ink:#08181B;--focus:#F2B15C;--note:#3A3115;--note-ink:#F6E7B8;color-scheme:dark;
+}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3{font-family:Georgia,"Iowan Old Style",Palatino,serif;line-height:1.2;margin:0;font-weight:700}
+h1{font-size:clamp(2rem,5.2vw,3.1rem);max-width:17ch}
+h2{font-size:clamp(1.45rem,3vw,1.9rem);margin-bottom:.6rem}
+h3{font-size:1.15rem;margin-bottom:.3rem}
+p{margin:0 0 1rem;max-width:62ch}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:4px}
+.wrap{width:min(1080px,100% - 2.5rem);margin-inline:auto}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:56px;gap:1rem}
+.brand{font-family:Georgia,serif;font-weight:700;font-size:1.15rem;text-decoration:none}
+.btn{display:inline-block;background:var(--btn);color:var(--btn-ink);border:0;border-radius:8px;padding:.8rem 1.25rem;font-family:inherit;font-weight:600;font-size:1rem;line-height:1.2;text-decoration:none;cursor:pointer;min-height:44px}
+.btn:hover{filter:brightness(1.08)}
+.note{background:var(--note);color:var(--note-ink);font-size:.9rem;padding:.55rem 0}
+.note p{margin:0;max-width:none}
+.hero{padding:2.5rem 0 2rem;display:grid;gap:2rem;align-items:start}
+.hero .lede{font-size:1.15rem;color:var(--muted);margin-top:1rem}
+.form{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:1.4rem}
+.form h2{font-size:1.3rem}
+.form p.small{font-size:.92rem;color:var(--muted);margin-bottom:1rem}
+label{display:block;font-weight:600;font-size:.95rem;margin:0 0 .25rem}
+input,select{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.7rem .75rem;min-height:44px;margin-bottom:.9rem}
+.err{color:#B3261E;font-size:.88rem;margin:-.6rem 0 .8rem;min-height:0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .err{color:#FF9C94}}
+.status{margin:.9rem 0 0;font-weight:600}
+.video{margin:.5rem 0 2.5rem}
+.facade{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:16/9;background:var(--tint);border:1px solid var(--line);border-radius:14px;color:var(--ink);cursor:pointer;padding:1rem;text-align:center;font:inherit}
+.facade svg{width:64px;height:64px;margin-bottom:.4rem}
+.facade span{display:block;font-weight:600}
+.facade small{display:block;color:var(--muted)}
+.video iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:14px}
+.video .alt{font-size:.9rem;color:var(--muted);margin:.5rem 0 0}
+section.block{padding:2.2rem 0;border-top:1px solid var(--line)}
+.cols{display:grid;gap:1.4rem}
+.case{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:1.2rem 1.4rem}
+.case b{display:block;font-family:Georgia,serif;font-size:1.3rem}
+details{border-bottom:1px solid var(--line);padding:.8rem 0}
+summary{font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center}
+details p{margin:.4rem 0 0;color:var(--muted)}
+.changes li{margin-bottom:.5rem}
+footer{padding:2rem 0 5.5rem;color:var(--muted);font-size:.92rem;border-top:1px solid var(--line)}
+.sticky{display:none}
+@media (min-width:860px){
+  .hero{grid-template-columns:1.15fr .85fr;gap:3rem;padding:3.5rem 0 2.5rem}
+  .cols{grid-template-columns:repeat(3,1fr);gap:2rem}
+  footer{padding-bottom:2.5rem}
+}
+@media (max-width:859px){
+  .sticky{display:block;position:fixed;left:0;right:0;bottom:0;z-index:12;background:var(--bg);border-top:1px solid var(--line);padding:.6rem 1rem calc(.6rem + env(safe-area-inset-bottom,0px))}
+  .sticky .btn{display:block;text-align:center;width:100%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Digital Ipsum</a>
+    <a class="btn" href="#book">Book a free call</a>
+  </div>
+</header>
+<div class="note"><div class="wrap"><p>Concept prototype by Samriddhya Sengupta, built to show the fixes in the audit. This is not the live Digital Ipsum site.</p></div></div>
+
+<main id="top">
+  <div class="wrap hero">
+    <div>
+      <h1>Your clients are searching for you. They just can’t find you.</h1>
+      <p class="lede">Digital Ipsum helps mental health professionals in India build a steady, ethical flow of right-fit enquiries, without aggressive marketing and without compromising professional standards.</p>
+    </div>
+    <form class="form" id="book" novalidate aria-labelledby="form-title">
+      <h2 id="form-title">Book a free practice growth call</h2>
+      <p class="small">A 45 minute conversation, no commitment. If it’s not a fit, we’ll tell you honestly.</p>
+      <label for="name">Your name</label>
+      <input id="name" name="name" autocomplete="name" required>
+      <div class="err" id="name-err" aria-live="polite"></div>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <div class="err" id="email-err" aria-live="polite"></div>
+      <label for="kind">Your practice</label>
+      <select id="kind" name="kind">
+        <option>Therapist or psychologist</option>
+        <option>Counsellor or coach</option>
+        <option>Clinic or group practice</option>
+        <option>NGO or wellness brand</option>
+      </select>
+      <button class="btn" type="submit" style="width:100%">Book my free call</button>
+      <p class="status" id="status" role="status"></p>
+      <p class="small" style="margin:.8rem 0 0">Demo form: nothing is sent or stored.</p>
+    </form>
+  </div>
+
+  <div class="wrap video">
+    <div id="player">
+      <button class="facade" type="button" id="play" aria-label="Play the intro video. It loads from Vimeo when you press play.">
+        <span>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 20l20 12-20 12z" fill="currentColor"/></svg>
+          <span>Watch the intro video</span>
+          <small>Loads only when you press play</small>
+        </span>
+      </button>
+    </div>
+    <p class="alt">Prefer to watch on Vimeo? <a href="https://vimeo.com/1171000253" rel="noopener">Open the video there</a>.</p>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>What you get</h2>
+      <div class="cols">
+        <div><h3>Clear positioning</h3><p>Say what makes your practice the right choice for the clients you want to work with.</p></div>
+        <div><h3>A steady enquiry pipeline</h3><p>Consistent, qualified enquiries every month, built on ethical visibility and trust.</p></div>
+        <div><h3>Confident conversions</h3><p>A consultation process that helps right-fit clients move forward while keeping your standards intact.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Results, in numbers</h2>
+      <div class="case">
+        <b>[X]% more qualified enquiries in [N] months</b>
+        <p style="margin:.4rem 0 0">[Practice type, city] &mdash; [one-line story]. Layout only: replace with real client data, with the client’s permission.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Led by a clinician</h2>
+      <p>Digital Ipsum was founded by Dr. Priyanka Dinodiya, who built it to help skilled mental health professionals become visible online without compromising their ethics. Add her credentials and a short note on who reviews campaigns for clinical safety.</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>Quick answers</h2>
+      <details><summary>Who is this for?</summary><p>Mental health practice owners in India who want consistent, right-fit enquiries without relying only on referrals.</p></details>
+      <details><summary>Will this compromise my professional ethics?</summary><p>No. The approach is built around ethical visibility and trust-first positioning.</p></details>
+      <details><summary>Do I need a big marketing budget?</summary><p>No. It’s designed to work with the resources you already have.</p></details>
+      <details><summary>Do I have to be active on social media?</summary><p>No. Your clinical work stays the focus.</p></details>
+    </div>
+  </section>
+
+  <section class="block">
+    <div class="wrap">
+      <h2>What this prototype changes</h2>
+      <ul class="changes">
+        <li>The booking form sits beside the headline, and a sticky button covers mobile, so no CTA scrolls to the bottom of the page.</li>
+        <li>The video loads only on click, instead of autoplaying with sound at the top.</li>
+        <li>No images and system fonts, so the first view has no heavy downloads. The real site would use sized WebP images.</li>
+        <li>One H1 and short, descriptive headings; the form fields have visible labels and error messages.</li>
+        <li>Clean title and meta description. On the real site, the thank-you page would be noindex and the share image 1200&times;630.</li>
+        <li>A results slot where real numbers and a named clinical reviewer would build trust.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Contact: <a href="mailto:di@digitalipsum.in">di@digitalipsum.in</a> &middot; Kolkata, West Bengal</p>
+    <p>Prototype by Samriddhya Sengupta &middot; <a href="https://github.com/AutxstixDev" rel="noopener">github.com/AutxstixDev</a></p>
+  </div>
+</footer>
+
+<div class="sticky"><a class="btn" href="#book">Book a free call</a></div>
+
+<script>
+(function(){
+  var play=document.getElementById('play');
+  play.addEventListener('click',function(){
+    var f=document.createElement('iframe');
+    f.src='https://player.vimeo.com/video/1171000253?autoplay=1&muted=1';
+    f.title='Digital Ipsum intro video';
+    f.allow='autoplay; fullscreen; picture-in-picture';
+    f.loading='lazy';
+    document.getElementById('player').replaceChildren(f);
+  });
+  var form=document.getElementById('book');
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var n=document.getElementById('name'),m=document.getElementById('email');
+    var ne=document.getElementById('name-err'),me=document.getElementById('email-err');
+    var st=document.getElementById('status');
+    ne.textContent='';me.textContent='';st.textContent='';
+    var ok=true;
+    if(!n.value.trim()){ne.textContent='Enter your name so we know who to reply to.';ok=false}
+    if(!/^\S+@\S+\.\S+$/.test(m.value.trim())){me.textContent='Enter a valid email address, like name@example.com.';ok=false}
+    if(!ok){(n.value.trim()?m:n).focus();return}
+    st.textContent='Thanks, '+n.value.trim()+'. This is a demo, so nothing was sent.';
+  });
+})();
+</script>
+</body>
+</html>
